@@ -16,7 +16,11 @@ $stomp->abort('tx1");
 To send a message in a transaction, you should pass an extra transaction header, like this
 
 ```php
-$stomp->send('/queue/transactions', 'message text', array('transaction' => 'tx1'));
+$stomp->send(
+    '/queue/transactions',
+    'message text',
+    array('transaction' => 'tx1')
+);
 ```
 
 To send an acknowledgment in a transaction, pass transaction id as an extra argument to the `ack()` method, like this

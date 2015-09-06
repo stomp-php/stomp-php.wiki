@@ -29,7 +29,8 @@ Warning: Could not connect to localhost:61614 (1/10) in
 
 This connectivity option allows you to use this client in a [clustered broker environment](http://activemq.apache.org/clustering.html).
 
-Currently, you can only use the randomize parameter to specify whether you want to use random algorithm when choosing broker from the list. The client will try to connect 10 time before it fails. The more connection options will be implemented soon.
+Currently, you can only use the `randomize` parameter to specify whether you want to use random algorithm when choosing broker from the list. 
+If none of your defined brokers could be connected, a `ConnectionException` will be thrown.
 
 ## SSL
 

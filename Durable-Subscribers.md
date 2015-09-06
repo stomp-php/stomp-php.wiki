@@ -10,12 +10,20 @@ $consumer->clientId = 'test';
 Next, you client need to provide this id while subscribing to the topic. This is done by passing special activemq.subcriptionName header along with the SUBSCRIBE frame. But once, you've set the client id to your consumer, PHP Stomp client will do this work for you. You only need to indicate that your topic subscription is durable by setting the durable flag to true.
 
 ```php
-$consumer->subscribe('/topic/test', null, null, true);
+$consumer->subscribe('/topic/test', null, true, true);
 ```
 
 If you want to end your durable subscription you need to call unsubscribe with active durable flag again. If you don't set the durable flag ActiveMQ keeps your durable subscription, so you would still receive all messages that have been sent to this topic.
+Note that there is a difference between Apache ActiveMQ and Apache Apollo.
 ```php
-$consumer->unsubscribe('/topic/test', null, null, true);
+if ($consumer->getProtocol() instanceof \Stomp\Protocol\ActiveMq) {
+    // ActiveMq
+    $consumer->unsubscribe('/topic/test');
+    $consumer->unsubscribe('/topic/test', null, true, true);
+} else {
+    // Apollo
+    $consumer->unsubscribe('/topic/test', null, true, true);
+}
 ```
 
 ### Persistent Messages

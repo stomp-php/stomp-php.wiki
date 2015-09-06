@@ -7,11 +7,20 @@ $consumer = new Stomp('tcp://localhost:61613');
 $consumer->clientId = 'test';
 ```
 
-Next, you client need to provide this id while subscribing to the topic. This is done by passing special activemq.subcriptionName header along with the SUBSCRIBE frame. But once, you've set the client id to your consumer, PHP Stomp client will do this work for you. So you can subscribe to the topic, just as you'd normally do
+Next, you client need to provide this id while subscribing to the topic. This is done by passing special activemq.subcriptionName header along with the SUBSCRIBE frame. But once, you've set the client id to your consumer, PHP Stomp client will do this work for you. You only need to indicate that your topic subscription is durable by setting the durable flag to true.
 
 ```php
-$consumer->subscribe('/topic/test');
+$consumer->subscribe('/topic/test', null, null, true);
 ```
+
+If you want to end your durable subscription you need to call unsubscribe with active durable flag again. If you don't set the durable flag ActiveMQ keeps your durable subscription, so you would still receive all messages that have been sent to this topic.
+```php
+$consumer->unsubscribe('/topic/test', null, null, true);
+```
+
+### Persistent Messages
+
+This chapter needs a review and a new example.
 
 One more important thing is that you need to send persistent messages to the topic in you want them delivered to the delivered to the durable consumers that are currently offline. You can do that by passing a `persistent` header along with your messages
 
